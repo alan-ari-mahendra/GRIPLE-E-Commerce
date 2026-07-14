@@ -36,6 +36,10 @@ export function CustomerLoginForm() {
   } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     mode: "onBlur",
+    defaultValues: {
+      email: "customer@griple.com",
+      password: "password",
+    },
   });
 
   const onSubmit = async (data: LoginValues) => {
